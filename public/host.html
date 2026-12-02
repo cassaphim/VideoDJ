@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mishmash console</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231b1530'/%3E%3Ccircle cx='11' cy='13' r='6' fill='%23ff5fa2'/%3E%3Ccircle cx='21' cy='13' r='6' fill='%23ffd23f'/%3E%3Ccircle cx='16' cy='21' r='6' fill='%235cc8ff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/shared/base.css">
+  <link rel="stylesheet" href="/host/host.css">
+</head>
+<body>
+  <div class="console" id="console">
+    <header class="top">
+      <h1 class="wordmark" id="wordmark" aria-label="Mishmash"></h1>
+      <div class="beats" id="beats" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <span class="top-gap"></span>
+      <button class="press" id="inviteBtn" type="button"><span id="guestCount">No artists yet</span><b>Invite</b></button>
+      <label class="switch" title="Softens Flash and slows Strobe, for rooms where fast flashing isn't safe">
+        <input type="checkbox" id="guard" checked><span>Flash guard</span>
+      </label>
+      <select class="press" id="resSel" aria-label="Output size">
+        <option value="1280x720">720p</option>
+        <option value="1920x1080">1080p</option>
+      </select>
+      <button class="press" id="popoutBtn" type="button">Projector window</button>
+      <button class="press" id="fullBtn" type="button">Fullscreen</button>
+    </header>
+
+    <aside class="panel sources" id="sourcesPanel">
+      <div class="panel-head">
+        <h2>Sources</h2>
+        <button class="press small" id="addFileBtn" type="button">Add a file</button>
+      </div>
+      <div class="tiles" id="tiles"></div>
+      <p class="hint" id="sourcesHint">Click a source to put it on stage at the next bar. Artists' screens, cameras and sketches show up here when they join.</p>
+    </aside>
+
+    <main class="center">
+      <div class="stage-wrap">
+        <div class="stage" id="stage">
+          <canvas id="out" width="1280" height="720"></canvas>
+          <div class="stage-tags">
+            <span class="tag is-live" id="liveTag"></span>
+            <span class="tag is-next" id="nextTag" hidden></span>
+            <span class="tag is-layer" id="layerTag" hidden></span>
+          </div>
+        </div>
+      </div>
+      <section class="mixbar" id="mixbar" aria-label="Transitions"></section>
+      <section class="playrow">
+        <div class="pads" id="pads" aria-label="Hits"></div>
+        <div class="side" id="side"></div>
+      </section>
+    </main>
+
+    <aside class="panel rack" id="rack">
+      <div class="panel-head">
+        <h2>Effects</h2>
+        <button class="press small" id="fxOffBtn" type="button">All off</button>
+      </div>
+      <div class="rack-tabs" id="rackTabs" role="tablist"></div>
+      <div class="rack-body" id="rackBody"></div>
+      <div class="rack-on" id="rackOn" aria-label="Effects that are on"></div>
+    </aside>
+
+    <footer class="transport">
+      <section class="tempo" aria-label="Tempo">
+        <div class="bpm">
+          <output id="bpm">120.0</output>
+          <span id="bpmNote">Waiting for music</span>
+        </div>
+        <div class="tempo-keys">
+          <button class="press tap" id="tapBtn" type="button">Tap <kbd>Space</kbd></button>
+          <button class="press" id="autoBtn" type="button" aria-pressed="true" title="Follow the music's tempo automatically">Follow</button>
+          <button class="press" id="halfBtn" type="button" title="Half the tempo">÷2</button>
+          <button class="press" id="dblBtn" type="button" title="Double the tempo">×2</button>
+          <button class="press" id="oneBtn" type="button" title="Press on the first beat of a bar">This is 1</button>
+        </div>
+      </section>
+
+      <section class="lane">
+        <div class="queue-row">
+          <div class="seg" id="quantSeg" aria-label="Sources land on"></div>
+          <button class="press small" id="stackBtn" type="button" aria-pressed="false" title="Line taps up one after another instead of firing them on the next beat. Hold Shift to do this for one tap.">Queue taps</button>
+          <div class="queue" id="queue"></div>
+        </div>
+        <canvas id="timeline" aria-label="Waveform and upcoming beats"></canvas>
+      </section>
+
+      <section class="listen" aria-label="Music input">
+        <label class="field">
+          <span>Music from</span>
+          <select class="press" id="audioSel"></select>
+        </label>
+        <div class="listen-row">
+          <button class="press small" id="monBtn" type="button" aria-pressed="false" title="Play the music through this computer's speakers">Hear it here</button>
+          <div class="meters" id="meters" aria-hidden="true"><i></i><i></i><i></i></div>
+          <span id="knobTrim"></span>
+          <span id="knobSync"></span>
+        </div>
+      </section>
+    </footer>
+  </div>
+
+  <div class="lobby" id="lobby">
+    <div class="lobby-card">
+      <h1 class="wordmark big" id="wordmarkBig" aria-label="Mishmash"></h1>
+      <p class="lobby-line">Everyone's pictures, one screen, on the beat.</p>
+      <div class="lobby-cols">
+        <div class="invite" id="lobbyInvite"></div>
+        <div class="whos-here">
+          <h2>Who's here</h2>
+          <ul id="lobbyGuests"></ul>
+          <p class="hint" id="lobbyEmpty">Nobody yet. Artists can join now or any time during the show.</p>
+        </div>
+      </div>
+      <div class="lobby-go">
+        <label class="field">
+          <span>Start with</span>
+          <select class="press" id="lobbyAudio">
+            <option value="demo">The demo beat (plays out loud)</option>
+            <option value="none">No music yet</option>
+          </select>
+        </label>
+        <button class="press go" id="startBtn" type="button">Start the show</button>
+      </div>
+    </div>
+  </div>
+
+  <dialog class="invite-dialog" id="inviteDialog">
+    <div class="invite" id="dialogInvite"></div>
+    <button class="press" id="inviteClose" type="button">Done</button>
+  </dialog>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <input type="file" id="filePick" accept="image/*,video/*" multiple hidden>
+  <input type="file" id="audioPick" accept="audio/*" hidden>
+
+  <script type="module" src="/host/main.js"></script>
+</body>
+</html>

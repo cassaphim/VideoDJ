@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Mishmash projector</title>
+  <link rel="icon" href="data:,">
+  <style>
+    html, body { margin: 0; height: 100%; background: #000; overflow: hidden; cursor: none; }
+    video { width: 100%; height: 100%; object-fit: contain; display: block; }
+    p {
+      position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); margin: 0; padding: 7px 14px;
+      border-radius: 10px; background: #fff4e0; color: #0f0b1e; font: 700 14px system-ui, sans-serif;
+      transition: opacity 0.4s; pointer-events: none; white-space: nowrap;
+    }
+    body.is-quiet p { opacity: 0; }
+  </style>
+</head>
+<body>
+  <video id="v" muted playsinline autoplay></video>
+  <p id="note">Drag this window to the projector, then double-click for fullscreen.</p>
+  <script>
+    // Shows exactly what's on the console's stage, with nothing else in the way.
+    const video = document.getElementById('v');
+    const note = document.getElementById('note');
+    const stage = window.opener && window.opener.document.getElementById('out');
+    if (stage) {
+      video.srcObject = stage.captureStream(60);
+      video.play().catch(() => {});
+      setTimeout(() => document.body.classList.add('is-quiet'), 6000);
+    } else {
+      note.textContent = 'Open this from the console with the "Projector window" button.';
+    }
+    addEventListener('dblclick', () => {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else document.documentElement.requestFullscreen().catch(() => {});
+    });
+    addEventListener('mousemove', () => {
+      document.body.style.cursor = 'default';
+      clearTimeout(window.hideCursor);
+      window.hideCursor = setTimeout(() => { document.body.style.cursor = 'none'; }, 2000);
+    });
+  </script>
+</body>
+</html>

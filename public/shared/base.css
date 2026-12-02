@@ -1,0 +1,137 @@
+/* Shared look for the console and the join page.
+   Fonts are bundled so everything works on a network with no internet. */
+
+@font-face {
+  font-family: 'DynaPuff';
+  src: url('/fonts/dynapuff.woff2') format('woff2');
+  font-weight: 400 700;
+  font-stretch: 75% 100%;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Atkinson Next';
+  src: url('/fonts/atkinson-next.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  /* the room: a dark booth, tinted violet rather than grey */
+  --ink: #0f0b1e;
+  --night: #1b1530;
+  --dusk: #261d44;
+  --plum: #33285a;
+  --haze: #4a3c7a;
+  --fog: #b9aee0;
+  --cream: #fff4e0;
+
+  /* the gels: every color means something */
+  --pink: #ff5fa2; /* live · distort */
+  --yuzu: #ffd23f; /* up next · color */
+  --mint: #3ddbb4; /* pattern · all good */
+  --sky: #5cc8ff; /* layer · tessellate */
+  --tang: #ff8a3d; /* hits */
+
+  --display: 'DynaPuff', 'Arial Rounded MT Bold', system-ui, sans-serif;
+  --text: 'Atkinson Next', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--night);
+  color: var(--cream);
+  font: 500 14px/1.35 var(--text);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 2px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Anything you can press looks like a sticker with a thick edge, and sinks when pressed. */
+.press {
+  --face: var(--plum);
+  --on-face: var(--cream);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  background: var(--face);
+  color: var(--on-face);
+  font-weight: 700;
+  box-shadow: 0 3px 0 var(--ink);
+  transition: transform 0.06s, box-shadow 0.06s, background 0.12s;
+  user-select: none;
+  touch-action: manipulation;
+}
+.press:hover {
+  filter: brightness(1.1);
+}
+.press:active,
+.press.is-down {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 var(--ink);
+}
+.press[aria-pressed='true'],
+.press.is-on {
+  --face: var(--cream);
+  --on-face: var(--ink);
+}
+.press:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.wordmark {
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  display: inline-flex;
+}
+.wordmark span {
+  display: inline-block;
+  transform-origin: 50% 100%;
+}
+.wordmark span:nth-child(5n + 1) { color: var(--pink); }
+.wordmark span:nth-child(5n + 2) { color: var(--yuzu); }
+.wordmark span:nth-child(5n + 3) { color: var(--mint); }
+.wordmark span:nth-child(5n + 4) { color: var(--sky); }
+.wordmark span:nth-child(5n + 5) { color: var(--tang); }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

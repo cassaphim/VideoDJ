@@ -1,0 +1,6 @@
+The two typefaces in this folder are open source, licensed under the SIL Open Font License 1.1
+(https://openfontlicense.org). They are bundled so Mishmash works with no internet connection.
+
+DynaPuff — Copyright 2021 The DynaPuff Project Authors (https://github.com/googlefonts/dynapuff)
+Atkinson Hyperlegible Next — Copyright 2020-2024 The Atkinson Hyperlegible Next Project Authors
+(https://github.com/googlefonts/atkinson-hyperlegible-next)

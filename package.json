@@ -1,0 +1,14 @@
+{
+  "name": "mishmash",
+  "version": "0.1.0",
+  "description": "A networked VJ rig: guests on the local network send screens, cameras, pictures, sketches and sound to one host, who mixes them on the beat.",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED"
+}

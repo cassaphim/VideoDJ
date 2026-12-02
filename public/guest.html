@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1b1530">
+  <title>Mishmash — join the show</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231b1530'/%3E%3Ccircle cx='11' cy='13' r='6' fill='%23ff5fa2'/%3E%3Ccircle cx='21' cy='13' r='6' fill='%23ffd23f'/%3E%3Ccircle cx='16' cy='21' r='6' fill='%235cc8ff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/shared/base.css">
+  <link rel="stylesheet" href="/guest/guest.css">
+</head>
+<body>
+  <!-- step 1: say who you are -->
+  <main class="door" id="door">
+    <h1 class="wordmark" id="wordmark" aria-label="Mishmash"></h1>
+    <p class="door-line">Send your screen, camera, pictures or doodles to the big screen.</p>
+    <form class="door-form" id="joinForm">
+      <label class="field">
+        <span>What should the VJ call you?</span>
+        <input id="nameInput" maxlength="24" autocomplete="nickname" placeholder="Your name" required>
+      </label>
+      <label class="field" id="codeField" hidden>
+        <span>Join code (it's on the VJ's screen)</span>
+        <input id="codeInput" maxlength="4" autocapitalize="characters" autocomplete="off" placeholder="ABCD">
+      </label>
+      <p class="oops" id="doorError" hidden></p>
+      <button class="press go" type="submit">Join the show</button>
+    </form>
+  </main>
+
+  <!-- step 2: send things -->
+  <div class="room" id="room" hidden>
+    <header class="bar">
+      <span class="wordmark" id="wordmarkSmall" aria-label="Mishmash"></span>
+      <i class="beat" id="beat" aria-hidden="true"></i>
+      <span class="bpm" id="bpm"></span>
+      <span class="bar-gap"></span>
+      <span class="onair" id="onair" hidden>You're on screen</span>
+      <button class="press small" id="renameBtn" type="button"></button>
+    </header>
+
+    <p class="status" id="status" role="status">Joining…</p>
+
+    <section class="adders" aria-label="Send something">
+      <button class="adder" id="addScreen" type="button" style="--c: var(--sky)">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="24" height="16" rx="3"/><path d="M12 27h8M16 22v5"/></svg>
+        <b>Screen or window</b>
+      </button>
+      <button class="adder" id="addCamera" type="button" style="--c: var(--pink)">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="9" width="24" height="17" rx="4"/><circle cx="16" cy="17.5" r="5"/><path d="M11 9l2-3h6l2 3"/></svg>
+        <b>Camera</b>
+      </button>
+      <button class="adder" id="addPictures" type="button" style="--c: var(--yuzu)">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="24" height="20" rx="3"/><circle cx="11" cy="13" r="2.5"/><path d="M5 23l7-6 5 4 4-3 6 5"/></svg>
+        <b>Pictures</b>
+      </button>
+      <button class="adder" id="addSketch" type="button" style="--c: var(--mint)">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 24c4-10 7 2 11-7s6 3 11-8"/></svg>
+        <b>Sketch pad</b>
+      </button>
+      <button class="adder" id="addSound" type="button" style="--c: var(--tang)">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 13v6M11 9v14M16 5v22M21 10v12M26 13v6"/></svg>
+        <b>Sound</b>
+      </button>
+    </section>
+
+    <section class="feeds" id="feeds" aria-label="What you're sending"></section>
+    <p class="hint" id="emptyHint">Nothing going out yet. Pick something above and the VJ will see it straight away. You can send several things at once.</p>
+    <p class="hint">Keep this page open and on screen while you're in the show. You can also paste or drop pictures here.</p>
+  </div>
+
+  <input type="file" id="pickPictures" accept="image/*" multiple hidden>
+  <script type="module" src="/guest/guest.js"></script>
+</body>
+</html>
